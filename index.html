@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🪔 शुभ दीपावली 🪔</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins","Noto Sans Devanagari",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#3a0a6a,#000);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ===== FIREWORK CANVAS ===== */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+}
+
+/* ===== MAIN CARD ===== */
+.card{
+  position:relative;
+  z-index:2;
+  width:94%;
+  max-width:370px;
+  background:rgba(0,0,0,0.65);
+  border-radius:20px;
+  padding:16px 16px 95px;
+  text-align:center;
+  color:#fff;
+  box-shadow:0 12px 35px rgba(0,0,0,.7);
+}
+
+/* ===== GIF ===== */
+.card img{
+  width:100%;
+  border-radius:16px;
+}
+
+/* ===== TITLE ===== */
+.title{
+  margin-top:12px;
+  font-size:2rem;
+  font-weight:900;
+  background:linear-gradient(
+    90deg,
+    #ff1744,
+    #ff9100,
+    #ffee58,
+    #00e676,
+    #40c4ff,
+    #e040fb
+  );
+  background-size:500%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:rainbow 4s linear infinite, glow 2s ease-in-out infinite;
+}
+
+@keyframes rainbow{
+  0%{background-position:0%}
+  100%{background-position:500%}
+}
+@keyframes glow{
+  0%,100%{text-shadow:0 0 10px rgba(255,255,255,.5)}
+  50%{text-shadow:0 0 25px rgba(255,255,255,1)}
+}
+
+.sender{
+  margin-top:6px;
+  font-size:1.1rem;
+  font-weight:700;
+  color:#ffd180;
+}
+
+/* ===== INPUT ===== */
+input{
+  margin-top:16px;
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  text-align:center;
+  font-size:1.05rem;
+}
+
+/* ===== SHARE BUTTON ===== */
+.share-wrap{
+  position:absolute;
+  bottom:14px;
+  left:0;
+  width:100%;
+  padding:0 16px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:35px;
+  font-size:1.15rem;
+  font-weight:800;
+  background:#25D366;
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.6);
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+button:active{transform:scale(.95)}
+
+/* ===== AD BAR ===== */
+.ad-container{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  z-index:5;
+  display:flex;
+  justify-content:center;
+  background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <img src="laxmi.gif" alt="माँ लक्ष्मी">
+
+  <div class="title">🪔 शुभ दीपावली 🪔</div>
+  <div class="sender" id="senderText"></div>
+
+  <input id="nameInput" type="text" placeholder="यहाँ अपना नाम लिखें 🪔">
+
+  <div class="share-wrap">
+    <button onclick="share()">📲 WhatsApp पर शेयर करें</button>
+  </div>
+</div>
+
+<!-- ===== AD CODE (BOTTOM) ===== -->
+<div class="ad-container">
+<script>
+  atOptions = {
+    'key' : '005ea5eaf54c409c384b2cc1b221a2f0',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/005ea5eaf54c409c384b2cc1b221a2f0/invoke.js"></script>
+</div>
+
+<script>
+/* ===== URL SE NAAM PADHNA ===== */
+const params = new URLSearchParams(location.search);
+const sender = params.get("name");
+const senderText = document.getElementById("senderText");
+
+senderText.innerText = sender
+ ? "🪔 " + sender + " की तरफ़ से शुभ दीपावली 🪔"
+ : "🪔 आपके लिए दीपावली की हार्दिक शुभकामनाएँ 🪔";
+
+/* ===== SHARE FUNCTION ===== */
+function share(){
+  const name=document.getElementById("nameInput").value.trim();
+  if(!name){
+    alert("कृपया अपना नाम लिखें");
+    return;
+  }
+
+  const base=location.origin+location.pathname;
+  const link=base+"?name="+encodeURIComponent(name);
+
+  const msg=
+  "🪔✨ " + name + " की तरफ़ से शुभ दीपावली ✨🪔\n\n" +
+  "🌸 माँ लक्ष्मी आपके घर सुख, समृद्धि और खुशियाँ लाएँ 🌸\n\n" +
+  "👇 अपना नाम लिखकर आगे भेजें 👇\n" +
+  link;
+
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* ===== FIRECRACKER EFFECT ===== */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize(); addEventListener("resize",resize);
+
+let particles=[];
+function blast(){
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height*0.5;
+  for(let i=0;i<70;i++){
+    particles.push({
+      x,y,
+      vx:(Math.random()-0.5)*6,
+      vy:(Math.random()-0.5)*6,
+      life:90,
+      color:`hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy; p.life--;
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2.4,0,Math.PI*2);
+    ctx.fill();
+    if(p.life<=0) particles.splice(i,1);
+  });
+  if(Math.random()<0.05) blast();
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
